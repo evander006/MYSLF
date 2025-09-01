@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "686383171356",
+    "firebase_url": "https://myslf-148a5-default-rtdb.firebaseio.com",
+    "project_id": "myslf-148a5",
+    "storage_bucket": "myslf-148a5.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:686383171356:android:1d708a6b83b30c1fb75cd9",
+        "android_client_info": {
+          "package_name": "com.example.myslf"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "686383171356-f4ng0v7b0fmq0jco4f8n56714628iafb.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.myslf",
+            "certificate_hash": "7e6773b4fba2a49060c6fd91c01a934af133815c"
+          }
+        },
+        {
+          "client_id": "686383171356-mssvoj51e3883qr5in5lhb1fpmidpp51.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAUXhrQNk29WZ-2sFUDnWApcXR8GuAA42Y"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "686383171356-mssvoj51e3883qr5in5lhb1fpmidpp51.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
