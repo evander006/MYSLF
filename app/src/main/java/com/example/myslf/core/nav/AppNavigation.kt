@@ -13,6 +13,7 @@ import com.example.myslf.presentation.addScreens.addNutrition.AddNutritionUI
 import com.example.myslf.presentation.addScreens.addRecovery.AddRecoveryUI
 import com.example.myslf.presentation.addScreens.addWater.AddWaterScreen
 import com.example.myslf.presentation.addScreens.addWeight.AddWeightUI
+import com.example.myslf.presentation.categories.StepsCategoryUI
 import com.example.myslf.presentation.home.ui.HomeScreenUI
 import com.example.myslf.presentation.onBoarding.StartOnBoardingUI
 import com.example.myslf.presentation.signUpGoogle.WelcomeScreen
@@ -55,6 +56,9 @@ fun AppNavigation(paddingValues: PaddingValues) {
                 },
                 openAddNutrition = {
                     navController.navigate(Screen.AddNutrition.route)
+                },
+                openStepsCategory = {
+                    navController.navigate(Screen.StepsCategory.route)
                 }
             )
         }
@@ -87,6 +91,9 @@ fun AppNavigation(paddingValues: PaddingValues) {
                 onAddToDiaryClick = {},
                 onBackClick = {}
             ) { }
+        }
+        composable(Screen.StepsCategory.route) {
+            StepsCategoryUI()
         }
     }
 }

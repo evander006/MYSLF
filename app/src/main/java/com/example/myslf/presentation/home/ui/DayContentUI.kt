@@ -63,7 +63,10 @@ import java.util.Locale
 
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
-fun DayContentUI(viewModel: StepsViewModel=hiltViewModel(), addWaterViewModel: AddWaterViewModel=hiltViewModel(), addWeightViewModel: AddWeightViewModel=hiltViewModel()) {
+fun DayContentUI(viewModel: StepsViewModel=hiltViewModel(),
+                 addWaterViewModel: AddWaterViewModel=hiltViewModel(),
+                 addWeightViewModel: AddWeightViewModel=hiltViewModel(),
+                 openStepsCategory:()->Unit) {
     val STEPS_GOAL = 1000L
     var selectedDate by remember { mutableStateOf(LocalDate.now()) }
 
@@ -234,7 +237,7 @@ fun DayContentUI(viewModel: StepsViewModel=hiltViewModel(), addWaterViewModel: A
                 calorieGoal = "2000",
                 progress = 1850f / 2000f,
                 icon = painterResource(R.drawable.nutrition)
-            )
+            ){}
         }
 
 // Weight
@@ -243,18 +246,17 @@ fun DayContentUI(viewModel: StepsViewModel=hiltViewModel(), addWaterViewModel: A
                 title = "Weight",
                 value = chosenWeight?.let { "%.1f %s".format(it.weight, it.unit) } ?: "--",
                 icon = painterResource(R.drawable.weight)
-            )
+            ){}
         }
 
 // Water
         item {
             InfoCard(
                 title = "Water",
-               // value = "4/8 glasses",
                 glasses = glassesFilled,
                 totalGlasses = 5,
                 icon = painterResource(R.drawable.water)
-            )
+            ){}
         }
 
 // Steps
@@ -265,7 +267,9 @@ fun DayContentUI(viewModel: StepsViewModel=hiltViewModel(), addWaterViewModel: A
                 stepGoal = STEPS_GOAL.toString(),
                 progress = progressFraction,
                 icon = painterResource(R.drawable.steps)
-            )
+            ){
+                openStepsCategory()
+            }
         }
 
 // Recovery
@@ -274,7 +278,7 @@ fun DayContentUI(viewModel: StepsViewModel=hiltViewModel(), addWaterViewModel: A
                 title = "Recovery",
                 value = "Yoga, Sleep",
                 icon = painterResource(R.drawable.recovery)
-            )
+            ){}
         }
 
     }
@@ -347,7 +351,8 @@ fun InfoCard(
     calorieGoal: String? = null,   // для калорий
     progress: Float? = null,       // для прогресса
     glasses: Int = 0,              // количество выпитых стаканов
-    totalGlasses: Int = 0          // всего стаканов
+    totalGlasses: Int = 0,         // всего стаканов
+    openCategory:()->Unit
 ) {
     Card(
         modifier = Modifier
@@ -355,7 +360,9 @@ fun InfoCard(
             .padding(horizontal = 16.dp, vertical = 8.dp),
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = Color.White),
-        elevation = CardDefaults.cardElevation(4.dp)
+        elevation = CardDefaults.cardElevation(4.dp),
+        onClick = {openCategory()}
+
     ) {
         Column(
             modifier = Modifier

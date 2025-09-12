@@ -69,6 +69,7 @@ dependencies {
 
     // Hilt
     implementation("com.google.dagger:hilt-android:2.57")
+    implementation(libs.androidx.junit.ktx)
     ksp("com.google.dagger:hilt-android-compiler:2.57")
     implementation("androidx.hilt:hilt-navigation-compose:1.2.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.10.2")
@@ -96,6 +97,7 @@ dependencies {
     annotationProcessor("androidx.room:room-compiler:$room_version")
     implementation("androidx.room:room-ktx:$room_version")
     implementation("androidx.compose.material:material-icons-extended:1.7.8")
-
+    implementation("org.burnoutcrew.composereorderable:reorderable:0.9.6")
+    testImplementation(kotlin("test"))
 
 }

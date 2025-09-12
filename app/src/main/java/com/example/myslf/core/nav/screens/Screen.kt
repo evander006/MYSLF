@@ -8,5 +8,5 @@ sealed class Screen(val route: String) {
     object AddWeight: Screen("add_weight")
     object AddRecovery: Screen("add_recovery")
     object AddNutrition: Screen("add_nutrition")
-
+    object StepsCategory: Screen("steps_category")
 }
